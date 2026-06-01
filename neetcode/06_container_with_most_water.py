@@ -1,0 +1,16 @@
+def container_WMW(heights):
+    res=0
+    l,r=0,len(heights)-1
+    while l<r:
+        area=(r-l)*min(heights[l],heights[r])
+        res=max(area,res)
+        if heights[1]<heights[r]:
+            l+=1
+        else:
+            r-=1
+    return res
+    
+
+print(container_WMW([1,7,2,5,4,7,3,6]))
+# assert container_WMW([1,7,2,5,4,7,3,6])==36
+print("p")
